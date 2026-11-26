@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purple Academy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #170e24;
+    color: white;
+}
+
+/* Navigation */
+nav {
+    background: #211333;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #c4a7f5;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #c4a7f5;
+}
+
+/* Pages */
+.page {
+    display: none;
+    min-height: 85vh;
+    padding: 65px 8%;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Home */
+.hero {
+    text-align: center;
+    padding: 85px 15px;
+    background: linear-gradient(135deg,#211333,#56347e);
+    border-radius: 25px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #e0caff;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+button {
+    background: #c4a7f5;
+    color: #211333;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* Headings */
+h2 {
+    color: #d8b4fe;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+/* Course Cards */
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #2b1c3d;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #674b85;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #c4a7f5;
+}
+
+.card h3 {
+    color: #d8b4fe;
+    margin-bottom: 15px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #ddd0ec;
+}
+
+/* Registration */
+.form-box {
+    max-width: 550px;
+    background: #2b1c3d;
+    padding: 30px;
+    border-radius: 20px;
+    margin: auto;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #80639e;
+    border-radius: 9px;
+    background: #170e24;
+    color: white;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #c4a7f5;
+}
+
+/* Dashboard */
+.info {
+    background: #2b1c3d;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    line-height: 2;
+}
+
+/* About */
+.about-box {
+    background: #2b1c3d;
+    padding: 35px;
+    border-radius: 20px;
+    line-height: 2;
+}
+
+footer {
+    background: #211333;
+    text-align: center;
+    padding: 25px;
+    color: #c4a7f5;
+}
+
+@media(max-width:600px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .page {
+        padding: 35px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <div class="logo">✦ PURPLE ACADEMY</div>
+
+    <div>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('courses')">Courses</a>
+        <a onclick="showPage('registration')">Register</a>
+        <a onclick="showPage('dashboard')">Dashboard</a>
+        <a onclick="showPage('about')">About</a>
+    </div>
+</nav>
+
+<!-- PAGE 1: HOME -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h1>Welcome to Purple Academy</h1>
+
+        <p>
+            Discover Your Passion.<br>
+            Learn New Skills. Build Your Future.
+            <br><br>
+            Your journey towards knowledge
+            and success starts here.
+        </p>
+
+        <button onclick="showPage('courses')">
+            Explore Courses →
+        </button>
+    </div>
+
+</section>
+
+<!-- PAGE 2: COURSES -->
+<section id="courses" class="page">
+
+    <h2>Explore Our Courses</h2>
+
+    <div class="course-container">
+
+        <div class="card">
+            <h3>💻 Web Development</h3>
+            <p>Learn HTML, CSS and JavaScript
+            to create modern websites.</p>
+            <button onclick="selectCourse('Web Development')">
+                Enroll Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🐍 Python Programming</h3>
+            <p>Learn programming concepts
+            and build applications.</p>
+            <button onclick="selectCourse('Python Programming')">
+                Enroll Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🎨 UI/UX Design</h3>
+            <p>Discover creative design
+            and user experience.</p>
+            <button onclick="selectCourse('UI/UX Design')">
+                Enroll Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>📊 Data Science</h3>
+            <p>Explore data analysis
+            and machine learning.</p>
+            <button onclick="selectCourse('Data Science')">
+                Enroll Now
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- PAGE 3: REGISTRATION -->
+<section id="registration" class="page">
+
+    <h2 style="text-align:center">
+        Student Registration
+    </h2>
+
+    <div class="form-box">
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+            placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+            placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+            placeholder="Enter phone number"
+            pattern="[0-9]{10}" required>
+
+            <label>Select Course</label>
+
+            <select id="course" required>
+                <option value="">Choose a course</option>
+                <option>Web Development</option>
+                <option>Python Programming</option>
+                <option>UI/UX Design</option>
+                <option>Data Science</option>
+            </select>
+
+            <button type="submit">
+                Submit Registration
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+</section>
+
+<!-- PAGE 4: DASHBOARD -->
+<section id="dashboard" class="page">
+
+    <h2>Student Dashboard</h2>
+
+    <div class="info" id="studentInfo">
+        <h3>Welcome to your dashboard!</h3>
+        <p>Please register to view your details.</p>
+    </div>
+
+    <button onclick="showPage('courses')">
+        Explore More Courses
+    </button>
+
+</section>
+
+<!-- PAGE 5: ABOUT -->
+<section id="about" class="page">
+
+    <h2>About Purple Academy</h2>
+
+    <div class="about-box">
+
+        <h3>Who We Are?</h3>
+
+        <p>
+            Purple Academy is a learning platform
+            designed to help students discover
+            their interests and develop new skills.
+        </p>
+
+        <br>
+
+        <h3>Our Mission</h3>
+
+        <p>
+            To provide quality learning opportunities
+            and encourage students to achieve
+            their academic and career goals.
+        </p>
+
+        <br>
+
+        <h3>Contact Us</h3>
+
+        <p>Email: info@purpleacademy.com</p>
+        <p>Phone: +91 98765 43210</p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Purple Academy | Learn. Grow. Achieve.</p>
+</footer>
+
+<script>
+
+// PAGE NAVIGATION
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId)
+    .classList.add('active');
+
+    window.scrollTo(0,0);
+}
+
+// SELECT COURSE
+function selectCourse(courseName) {
+
+    document.getElementById('course').value =
+    courseName;
+
+    showPage('registration');
+}
+
+// REGISTRATION
+document.getElementById('registerForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById('name').value;
+    let email = document.getElementById('email').value;
+    let phone = document.getElementById('phone').value;
+    let course = document.getElementById('course').value;
+
+    let student = {
+        name: name,
+        email: email,
+        phone: phone,
+        course: course
+    };
+
+    localStorage.setItem(
+        'studentData',
+        JSON.stringify(student)
+    );
+
+    document.getElementById('message').innerHTML =
+    'Registration Successful! 🎉';
+
+    document.getElementById('message').style.color =
+    '#d8b4fe';
+
+    document.getElementById('registerForm').reset();
+
+    showPage('dashboard');
+
+    loadDashboard();
+});
+
+// DASHBOARD
+function loadDashboard() {
+
+    let data = localStorage.getItem('studentData');
+
+    if(data) {
+
+        let student = JSON.parse(data);
+
+        document.getElementById('studentInfo')
+        .innerHTML = `
+            <h3>Welcome, ${student.name}!</h3>
+            <p><b>Name:</b> ${student.name}</p>
+            <p><b>Email:</b> ${student.email}</p>
+            <p><b>Phone:</b> ${student.phone}</p>
+            <p><b>Course:</b> ${student.course}</p>
+            <p><b>Status:</b> Registration Submitted</p>
+        `;
+    }
+}
+
+// Load saved student information
+loadDashboard();
+
+</script>
+
+</body>
+</html>
